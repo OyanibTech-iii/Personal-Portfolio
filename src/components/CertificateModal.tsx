@@ -2,7 +2,7 @@ import { X } from 'lucide-react'
 import { ImageWithSkeleton } from './ui/image-with-skeleton'
 
 interface CertificateModalProps {
-  cert: { src: string; title: string; issuer: string; year: string; url?: string } | null
+  cert: { src: string; title: string; issuer: string; year: string; url?: string; description?: string } | null
   onClose: () => void
 }
 
@@ -24,12 +24,17 @@ export default function CertificateModal({ cert, onClose }: CertificateModalProp
           <ImageWithSkeleton
             src={cert.src}
             alt={cert.title}
-            containerClassName="h-56 sm:h-64 w-full rounded-xl"
-            className="h-full w-full rounded-xl object-cover"
+            containerClassName="h-64 sm:h-72 w-full rounded-xl bg-neutral-100/80 dark:bg-neutral-950/60"
+            className="h-full w-full rounded-xl object-contain p-1"
           />
           <div>
             <h3 className="text-lg sm:text-xl font-bold text-neutral-900 dark:text-neutral-100 pr-8">{cert.title}</h3>
             <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-300">{cert.issuer} • {cert.year}</p>
+            {cert.description && (
+              <p className="mt-3 text-xs sm:text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+                {cert.description}
+              </p>
+            )}
             {cert.url && (
               <div className="mt-4">
                 <a

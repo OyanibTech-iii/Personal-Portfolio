@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react"
 import { createPortal } from "react-dom"
 import { motion, AnimatePresence } from "framer-motion"
 import { Menu, X } from "lucide-react"
-import { AnimatedThemeToggle } from "./ui/animated-theme-toggle"
+import { AnimatedThemeToggler } from "./ui/animated-theme-toggler"
 import logoImg from "../assets/logo.webp"
 import { scrollToTarget } from "@/lib/smooth-scroll"
 
@@ -202,7 +202,7 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-2 md:gap-4">
-          <AnimatedThemeToggle />
+          <AnimatedThemeToggler className="flex h-10 w-10 shrink-0 aspect-square items-center justify-center rounded-full bg-neutral-100 text-neutral-700 transition-colors hover:bg-neutral-200 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800 cursor-pointer" />
           
           {/* Mobile Menu Toggle */}
           <button 

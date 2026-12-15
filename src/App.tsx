@@ -44,7 +44,7 @@ function SectionSkeleton() {
 
 function Portfolio() {
   const [modalOpen, setModalOpen] = useState(false)
-  const [modalCert, setModalCert] = useState<{ src: string; title: string; issuer: string; year: string; url?: string } | null>(null)
+  const [modalCert, setModalCert] = useState<{ src: string; title: string; issuer: string; year: string; url?: string; description?: string } | null>(null)
   const [modalDevice, setModalDevice] = useState<{ src: string; title: string; desc: string; images?: string[]; imageLabels?: string[] } | null>(null)
   const [downloadModalProject, setDownloadModalProject] = useState<{ title: string; downloadLink: string } | null>(null)
 
@@ -113,7 +113,7 @@ function Portfolio() {
     }
   }, [formMessage])
 
-  const openCertModal = (c: { src: string; title: string; issuer: string; year: string; url?: string }) => {
+  const openCertModal = (c: { src: string; title: string; issuer: string; year: string; url?: string; description?: string }) => {
     setModalCert(c)
     setModalOpen(true)
   }

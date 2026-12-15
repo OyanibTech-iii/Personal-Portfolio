@@ -19,6 +19,7 @@ import isc2Cert4Img from '../assets/isc2 cert/cc domain 4.webp'
 import isc2Cert5Img from '../assets/isc2 cert/cc domain 5.webp'
 import hackForGovCertImg from '../assets/hackforgov-certificate.webp'
 import opswatCipCertImg from '../assets/introduction_to_cip.webp'
+import pythonAiCertImg from '../assets/python-ai-integration-certificate.webp'
 import { Button } from './ui/button'
 import { ImageWithSkeleton } from './ui/image-with-skeleton'
 import { preloadImages } from '@/lib/image-cache'
@@ -29,6 +30,7 @@ interface Certificate {
   issuer: string
   year: string
   url?: string
+  description?: string
 }
 
 interface AboutSectionProps {
@@ -136,6 +138,14 @@ export default function AboutSection({ onOpenCertModal }: AboutSectionProps) {
       issuer: 'OPSWAT Academy',
       year: '2026',
       url: 'https://learn.opswatacademy.com/certificate/4Woypeljpw',
+    },
+    {
+      src: pythonAiCertImg,
+      title: 'Python Programming with AI Integration',
+      issuer: 'DICT Region VI – ILCDB',
+      year: '2026',
+      description:
+        'Certificate of Attendance for actively participating in "Python Programming with AI Integration," conducted by DICT Region VI through its ICT Literacy and Competency Development Bureau on November 23, 2026 (4 hours, via Zoom Platform). Ref: 2026_IS_1147 • Signed by Gymeo Y. Sollano, OIC, Office of the Regional Director, DICT Region VI.',
     },
     { src: hackForGovCertImg, title: 'HackForGov 5 – Negros Island Region', issuer: 'DICT & CERT-PH', year: '2026' },
     { src: certImg, title: 'Intellectual Property', issuer: 'Mindoro State University', year: '2025' },
