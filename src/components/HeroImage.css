@@ -14,40 +14,46 @@
 }
 
 .hero-image-base,
-.hero-image-reveal {
+.hero-image-reveal,
+.hero-image-skeleton {
   display: block;
   width: 100%;
   height: auto;
   max-height: 580px;
   object-fit: contain;
   pointer-events: none;
-  select: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 @media (min-width: 640px) {
   .hero-image-base,
-  .hero-image-reveal {
+  .hero-image-reveal,
+  .hero-image-skeleton {
     max-height: 700px;
   }
 }
 
 @media (min-width: 768px) {
   .hero-image-base,
-  .hero-image-reveal {
+  .hero-image-reveal,
+  .hero-image-skeleton {
     max-height: 800px;
   }
 }
 
 @media (min-width: 1024px) {
   .hero-image-base,
-  .hero-image-reveal {
+  .hero-image-reveal,
+  .hero-image-skeleton {
     max-height: 880px;
   }
 }
 
 @media (min-width: 1280px) {
   .hero-image-base,
-  .hero-image-reveal {
+  .hero-image-reveal,
+  .hero-image-skeleton {
     max-height: 940px;
   }
 }
