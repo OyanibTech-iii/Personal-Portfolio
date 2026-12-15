@@ -265,7 +265,7 @@ export function getBotResponse(rawInput: string): string {
   // 8. PROJECTS & PORTFOLIO WORK
   // ==========================================
   const projectPatterns = [
-    /\b(projects?|portfolio|sample|work|github|apks?|apps?|tutorials?|youtube|zhs4tra|image[- ]?stripp?er|exif|metadata|cli)\b/,
+    /\b(projects?|portfolio|sample|work|github|apks?|apps?|tutorials?|youtube|zhs4tra|image[- ]?stripp?er|exif|metadata|cli|task\s*tracker|pyqt6?)\b/,
   ]
 
   for (const pattern of projectPatterns) {
@@ -276,7 +276,7 @@ export function getBotResponse(rawInput: string): string {
         "- Web PWAs: Weather apps, productivity tools, quote generators with offline support ('#web-apks')\n" +
         "- React Native & CLI Apps: React Native mobile apps (Growfico Mobile) and Rust cybersecurity CLI tools (zhs4tra Image Metadata Stripper) ('#mobile-apps')\n" +
         "- Java Software: Movie booking systems and OOP desktop tools ('#java-desktop')\n" +
-        "- Python Apps: Determinant matrix calculators and algorithmic solvers ('#python-apps')\n" +
+        "- Python Apps: Determinant matrix calculator and an enhanced PyQt6 GUI Task Tracker built during the DICT Aklan Python Webinar ('#python-apps')\n" +
         "- Graphics & Layouts: Brand identities, apparel designs, and editorial layouts ('#graphics' and '#layouts')\n" +
         "- YouTube Guides: Cisco network design and system administration tutorials ('#youtube-tutorials')\n\n" +
         "You can explore live demos and download links in each respective section above."

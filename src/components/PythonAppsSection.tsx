@@ -6,13 +6,34 @@ interface PythonAppsSectionProps {
   onOpenDownloadModal: (project: { title: string; downloadLink: string }) => void
 }
 
+interface BasePythonProject {
+  title: string
+  description: string
+  technologies: string[]
+  actionLabel: string
+}
+
+type PythonProjectItem =
+  | (BasePythonProject & { actionType: 'download'; downloadLink: string })
+  | (BasePythonProject & { actionType: 'repo'; repoLink: string })
+
 export default function PythonAppsSection({ onOpenDownloadModal }: PythonAppsSectionProps) {
-  const projects = [
+  const projects: PythonProjectItem[] = [
     {
       title: 'Determinant Calculator',
       description: 'A powerful Python desktop utility that algorithmically computes determinants of complex matrices, featuring a clean GUI for mathematical operations.',
       technologies: ['Python', 'Matrix Math', 'Desktop UI'],
+      actionType: 'download',
+      actionLabel: 'Download Script Package',
       downloadLink: 'https://github.com/OyanibTech-iii/Determinant-Calculator-/archive/refs/tags/determinantAPKv4.0.zip'
+    },
+    {
+      title: 'Task Tracker (DICT Aklan Webinar)',
+      description: 'An enhanced Python task tracker built during the DICT Aklan Python Webinar, upgraded with a modern iOS-inspired PyQt6 desktop GUI alongside a terminal CLI mode. Supports task creation, editing, priorities, date and time scheduling, filter tabs, pagination, light/dark circular blur theming, local JSON persistence, and unit tests.',
+      technologies: ['Python', 'PyQt6', 'Desktop GUI', 'CLI', 'DICT Webinar'],
+      actionType: 'repo',
+      actionLabel: 'View Repository on GitHub',
+      repoLink: 'https://github.com/OyanibTech-iii/Task-Tracker-DICT-AKLAN-webinar'
     }
   ]
 
@@ -34,7 +55,7 @@ export default function PythonAppsSection({ onOpenDownloadModal }: PythonAppsSec
           {projects.map((project, i) => {
             return (
               <motion.div 
-                key={i}
+                key={project.title}
                 {...spawnCardProps(i)}
                 className="group relative flex flex-col rounded-2xl sm:rounded-3xl border border-neutral-200/80 bg-white p-6 sm:p-8 shadow-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-xl dark:border-neutral-800/80 dark:bg-neutral-900/40 backdrop-blur-sm"
               >
@@ -56,14 +77,27 @@ export default function PythonAppsSection({ onOpenDownloadModal }: PythonAppsSec
                 </div>
 
                 <div className="mt-8">
-                  <CtaButton
-                    variant="download"
-                    fullWidth
-                    size="md"
-                    onClick={() => onOpenDownloadModal({ title: project.title, downloadLink: project.downloadLink })}
-                  >
-                    Download Script Package
-                  </CtaButton>
+                  {project.actionType === 'download' ? (
+                    <CtaButton
+                      variant="download"
+                      fullWidth
+                      size="md"
+                      onClick={() => onOpenDownloadModal({ title: project.title, downloadLink: project.downloadLink })}
+                    >
+                      {project.actionLabel}
+                    </CtaButton>
+                  ) : (
+                    <CtaButton
+                      href={project.repoLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      variant="visit"
+                      fullWidth
+                      size="md"
+                    >
+                      {project.actionLabel}
+                    </CtaButton>
+                  )}
                 </div>
               </motion.div>
             )
