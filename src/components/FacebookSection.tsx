@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import CtaButton from './CtaButton'
+import { spawnHeadingProps, spawnCardProps } from '@/lib/motion'
 
 interface FacebookPostLink {
   id: string
@@ -27,19 +28,13 @@ export default function FacebookSection() {
       <div className="mx-auto max-w-5xl">
         <div className="flex flex-col items-center text-center mb-8">
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
-            transition={{ delay: 0.05 }}
+            {...spawnHeadingProps(0)}
             className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white"
           >
             Facebook Posts & Projects
           </motion.h2>
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
-            transition={{ delay: 0.1 }}
+            {...spawnHeadingProps(0.08)}
             className="mt-2.5 sm:mt-3 text-neutral-600 dark:text-neutral-400 max-w-xl text-balance text-xs sm:text-sm md:text-base"
           >
             Direct links to graphic design projects and portfolio work published on Facebook.
@@ -47,12 +42,10 @@ export default function FacebookSection() {
         </div>
 
         <div className="grid grid-cols-1 gap-6">
-          {facebookPosts.map((post) => (
+          {facebookPosts.map((post, idx) => (
             <motion.div
               key={post.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.15 }}
+              {...spawnCardProps(idx, 0.1)}
               className="group relative flex flex-col md:flex-row items-start md:items-center justify-between gap-6 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 sm:p-8 transition-all duration-300 hover:border-neutral-400 dark:hover:border-neutral-600 shadow-sm"
             >
               <div className="space-y-2 max-w-2xl">

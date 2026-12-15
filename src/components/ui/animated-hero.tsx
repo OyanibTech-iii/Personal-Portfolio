@@ -3,6 +3,8 @@ import { motion } from "framer-motion";
 import { Dock, DockIcon } from "@/components/ui/dock";
 import HeroImage from "@/components/HeroImage";
 import CtaButton from "@/components/CtaButton";
+import { MOTION_EASE, MOTION_VIEWPORT } from "@/lib/motion";
+import { scrollToTarget } from "@/lib/smooth-scroll";
 
 function Hero() {
   const [titleNumber, setTitleNumber] = useState(0);
@@ -34,31 +36,36 @@ function Hero() {
   };
 
   const leftColumnVariants = {
-    hidden: { opacity: 0, x: -40 },
+    hidden: { opacity: 0, x: -32, y: 12, filter: "blur(6px)" },
     visible: {
       opacity: 1,
       x: 0,
-      transition: { duration: 0.7, ease: [0.25, 0.4, 0.25, 1] as const },
+      y: 0,
+      filter: "blur(0px)",
+      transition: { duration: 0.75, ease: MOTION_EASE },
     },
   };
 
 
 
   const rightColumnVariants = {
-    hidden: { opacity: 0, x: 40 },
+    hidden: { opacity: 0, x: 32, y: 12, filter: "blur(6px)" },
     visible: {
       opacity: 1,
       x: 0,
-      transition: { duration: 0.7, ease: [0.25, 0.4, 0.25, 1] as const, delay: 0.3 },
+      y: 0,
+      filter: "blur(0px)",
+      transition: { duration: 0.75, ease: MOTION_EASE, delay: 0.25 },
     },
   };
 
   const dockVariants = {
-    hidden: { opacity: 0, y: 30 },
+    hidden: { opacity: 0, y: 28, filter: "blur(4px)" },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.6, ease: "easeOut" as const, delay: 0.45 },
+      filter: "blur(0px)",
+      transition: { duration: 0.65, ease: MOTION_EASE, delay: 0.4 },
     },
   };
 
@@ -66,7 +73,7 @@ function Hero() {
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: false, amount: 0.15 }}
+      viewport={MOTION_VIEWPORT}
       variants={containerVariants}
       className="w-full relative overflow-hidden py-8 md:py-12 lg:py-16"
     >
@@ -74,7 +81,7 @@ function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-4 items-center min-h-[620px] lg:min-h-[720px] relative">
           
           {/* Left Column: Title & CTA Button */}
-          <motion.div variants={leftColumnVariants} className="lg:col-span-5 flex flex-col items-center lg:items-start text-center lg:text-left z-20">
+          <motion.div variants={leftColumnVariants} className="relative lg:col-span-5 flex flex-col items-center lg:items-start text-center lg:text-left z-20">
             <h1 className="font-clash text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-neutral-900 dark:text-white w-full">
               <span className="block text-neutral-400 dark:text-neutral-400 font-medium text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl whitespace-nowrap mb-2">
                 Building Solutions in
@@ -103,7 +110,7 @@ function Hero() {
               <CtaButton
                 size="lg"
                 onClick={() => {
-                  document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+                  scrollToTarget('#contact', { offset: -80 })
                 }}
               >
                 Let&apos;s work together
@@ -114,10 +121,10 @@ function Hero() {
           {/* Center Column: Hero Image with Robot Reveal */}
           <div className="lg:col-span-4 flex items-center justify-center relative z-10 py-4 lg:py-0">
             <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: false, amount: 0.2 }}
-              transition={{ duration: 0.5 }}
+              initial={{ opacity: 0, scale: 0.94, y: 20, filter: "blur(6px)" }}
+              whileInView={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }}
+              viewport={MOTION_VIEWPORT}
+              transition={{ duration: 0.75, delay: 0.12, ease: MOTION_EASE }}
               className="relative w-full max-w-[360px] sm:max-w-[460px] md:max-w-[560px] lg:max-w-[650px] xl:max-w-[720px] flex justify-center"
             >
               <HeroImage

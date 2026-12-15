@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import { ImageWithSkeleton } from './ui/image-with-skeleton'
 import { EmptyState } from './ui/empty-state'
+import { spawnHeadingProps, spawnCardProps } from '@/lib/motion'
 import artboard1 from '../assets/branding/Artboard 1.webp'
 import branding from '../assets/branding/branding.webp'
 import coloredLogo from '../assets/logo/colored logo.webp'
@@ -138,15 +139,10 @@ export default function GraphicsSection({ onOpenDeviceModal }: GraphicsSectionPr
       <div className="mx-auto max-w-5xl">
         <div className="flex flex-col items-center text-center mb-8">
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
+            {...spawnHeadingProps(0)}
             className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white">Graphics Portfolio</motion.h2>
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
-            transition={{ delay: 0.1 }}
+            {...spawnHeadingProps(0.08)}
             className="mt-3 sm:mt-4 text-neutral-600 dark:text-neutral-400 max-w-2xl text-balance text-sm sm:text-base">
             A collection of brand identities, posters, and merchandise designs crafted with precision and creativity.
           </motion.p>
@@ -182,10 +178,7 @@ export default function GraphicsSection({ onOpenDeviceModal }: GraphicsSectionPr
               return (
                 <motion.div
                   key={item.title}
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: false, amount: 0.15 }}
-                  transition={{ delay: i * 0.05 }}
+                  {...spawnCardProps(i, 0.04)}
                   onClick={() => onOpenDeviceModal?.({ src: item.src, title: item.title, desc: item.desc, images: item.images, imageLabels: item.imageLabels })}
                   className={`group relative overflow-hidden rounded-2xl cursor-pointer bg-neutral-100 dark:bg-neutral-800 ${
                     activeCategory === 'All'

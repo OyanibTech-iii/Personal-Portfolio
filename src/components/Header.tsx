@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion"
 import { Menu, X } from "lucide-react"
 import { AnimatedThemeToggle } from "./ui/animated-theme-toggle"
 import logoImg from "../assets/logo.webp"
+import { scrollToTarget } from "@/lib/smooth-scroll"
 
 const navItems = [
   { label: 'Home', href: '#home' },
@@ -145,11 +146,11 @@ export default function Header() {
     }, 800)
 
     if (targetId === 'home') {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
+      scrollToTarget(0)
     } else {
       const element = document.getElementById(targetId)
       if (element) {
-        element.scrollIntoView({ behavior: 'smooth' })
+        scrollToTarget(element, { offset: -80 })
       } else {
         window.location.hash = href
       }
@@ -206,7 +207,7 @@ export default function Header() {
           {/* Mobile Menu Toggle */}
           <button 
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="flex h-10 w-10 items-center justify-center rounded-xl bg-neutral-100 text-neutral-600 transition-colors hover:bg-neutral-200 dark:bg-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 md:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-xl bg-neutral-100 text-neutral-600 transition-colors hover:bg-neutral-200 dark:bg-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 cursor-pointer md:hidden"
             aria-label="Toggle menu"
           >
             {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -231,6 +232,7 @@ export default function Header() {
               />
               {/* Bottom Sheet */}
               <motion.div
+                data-lenis-prevent
                 initial={{ y: "100%" }}
                 animate={{ y: 0 }}
                 exit={{ y: "100%" }}

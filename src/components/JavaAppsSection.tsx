@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import CtaButton from './CtaButton'
+import { spawnHeadingProps, spawnCardProps } from '@/lib/motion'
 
 interface JavaAppsSectionProps {
   onOpenDownloadModal: (project: { title: string; downloadLink: string }) => void
@@ -26,15 +27,10 @@ export default function JavaAppsSection({ onOpenDownloadModal }: JavaAppsSection
       <div className="mx-auto max-w-5xl">
         <div className="flex flex-col items-center text-center mb-8 sm:mb-12">
           <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
+            {...spawnHeadingProps(0)}
             className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight">Java Applications</motion.h2>
           <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
-            transition={{ delay: 0.1 }}
+            {...spawnHeadingProps(0.08)}
             className="mt-3 sm:mt-4 text-neutral-600 dark:text-neutral-400 max-w-2xl text-balance text-sm sm:text-base md:text-lg">
             Robust desktop software built with Java, focusing on object-oriented architecture and efficient data management.
           </motion.p>
@@ -45,10 +41,7 @@ export default function JavaAppsSection({ onOpenDownloadModal }: JavaAppsSection
             return (
               <motion.div 
                 key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.2 }}
-                transition={{ delay: i * 0.1 }}
+                {...spawnCardProps(i)}
                 className="group relative flex flex-col rounded-2xl sm:rounded-3xl border border-neutral-200/80 bg-white p-6 sm:p-8 shadow-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-xl dark:border-neutral-800/80 dark:bg-neutral-900/40 backdrop-blur-sm"
               >
                 <div className="mb-6 flex flex-wrap gap-2">

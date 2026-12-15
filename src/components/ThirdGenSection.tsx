@@ -2,6 +2,7 @@ import { useState, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { RotateCw, ExternalLink, Globe } from 'lucide-react'
 import CtaButton from './CtaButton'
+import { spawnHeadingProps, spawnCardProps } from '@/lib/motion'
 
 export default function ThirdGenSection() {
   const [isLoading, setIsLoading] = useState(true)
@@ -18,18 +19,13 @@ export default function ThirdGenSection() {
       <div className="mx-auto max-w-5xl">
         <div className="flex flex-col items-center text-center mb-8 sm:mb-12">
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
+            {...spawnHeadingProps(0)}
             className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white"
           >
             Featured Website
           </motion.h2>
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
-            transition={{ delay: 0.1 }}
+            {...spawnHeadingProps(0.08)}
             className="mt-3 sm:mt-4 text-neutral-600 dark:text-neutral-400 max-w-2xl text-balance text-sm sm:text-base md:text-lg"
           >
             Interactive live preview of THIRD GEN. Explore 3D character figurines directly below or visit the website in a new tab.
@@ -37,10 +33,7 @@ export default function ThirdGenSection() {
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.15 }}
-          transition={{ delay: 0.15 }}
+          {...spawnCardProps(0, 0.12)}
           className="group relative flex flex-col rounded-3xl border border-neutral-200/80 bg-white shadow-sm transition-all duration-300 dark:border-neutral-800/80 dark:bg-neutral-900/40 backdrop-blur-sm overflow-hidden"
         >
           {/* Top Browser / Window Chrome Header */}
@@ -63,7 +56,7 @@ export default function ThirdGenSection() {
               <button
                 type="button"
                 onClick={handleReload}
-                className="p-1.5 rounded-lg text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white hover:bg-neutral-200/60 dark:hover:bg-neutral-800 transition-colors"
+                className="p-1.5 rounded-lg text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white hover:bg-neutral-200/60 dark:hover:bg-neutral-800 transition-colors cursor-pointer"
                 title="Reload preview"
                 aria-label="Reload preview"
               >

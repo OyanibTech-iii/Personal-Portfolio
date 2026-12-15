@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ImageWithSkeleton } from './ui/image-with-skeleton'
 import { ChevronLeft, ChevronRight, Maximize2, Pause, Play } from 'lucide-react'
+import { spawnHeadingProps, spawnCardProps } from '@/lib/motion'
 import fashion from '../assets/layouts/FASHION.webp'
 import step1 from '../assets/layouts/step 1.webp'
 import step2 from '../assets/layouts/step 2.webp'
@@ -81,18 +82,13 @@ export default function LayoutsSection({ onOpenDeviceModal }: LayoutsSectionProp
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <div className="flex flex-col items-center text-center mb-8">
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
+            {...spawnHeadingProps(0)}
             className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white"
           >
             Layouts Portfolio
           </motion.h2>
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
-            transition={{ delay: 0.1 }}
+            {...spawnHeadingProps(0.08)}
             className="mt-3 sm:mt-4 text-neutral-600 dark:text-neutral-400 max-w-2xl text-balance text-sm sm:text-base"
           >
             A selection of editorial and page layout designs presented in a compact, interactive carousel.
@@ -101,10 +97,7 @@ export default function LayoutsSection({ onOpenDeviceModal }: LayoutsSectionProp
 
         {/* Carousel Container */}
         <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.15 }}
-          transition={{ duration: 0.5, delay: 0.15 }}
+          {...spawnCardProps(0, 0.12)}
           className="relative bg-neutral-900/90 dark:bg-neutral-900/90 border border-neutral-200/50 dark:border-neutral-800 rounded-2xl overflow-hidden shadow-2xl"
           onMouseEnter={() => setIsAutoPlaying(false)}
           onMouseLeave={() => setIsAutoPlaying(true)}
@@ -158,7 +151,7 @@ export default function LayoutsSection({ onOpenDeviceModal }: LayoutsSectionProp
             <button
               onClick={handlePrev}
               aria-label="Previous slide"
-              className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-10 p-2.5 rounded-full bg-neutral-900/70 hover:bg-neutral-900 text-white backdrop-blur-md transition-all duration-200 border border-white/10 shadow-lg hover:scale-110 active:scale-95"
+              className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-10 p-2.5 rounded-full bg-neutral-900/70 hover:bg-neutral-900 text-white backdrop-blur-md transition-all duration-200 border border-white/10 shadow-lg hover:scale-110 active:scale-95 cursor-pointer"
             >
               <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
             </button>
@@ -166,7 +159,7 @@ export default function LayoutsSection({ onOpenDeviceModal }: LayoutsSectionProp
             <button
               onClick={handleNext}
               aria-label="Next slide"
-              className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-10 p-2.5 rounded-full bg-neutral-900/70 hover:bg-neutral-900 text-white backdrop-blur-md transition-all duration-200 border border-white/10 shadow-lg hover:scale-110 active:scale-95"
+              className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-10 p-2.5 rounded-full bg-neutral-900/70 hover:bg-neutral-900 text-white backdrop-blur-md transition-all duration-200 border border-white/10 shadow-lg hover:scale-110 active:scale-95 cursor-pointer"
             >
               <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
             </button>
@@ -179,7 +172,7 @@ export default function LayoutsSection({ onOpenDeviceModal }: LayoutsSectionProp
               <button
                 onClick={() => setIsAutoPlaying((prev) => !prev)}
                 title={isAutoPlaying ? 'Pause autoplay' : 'Start autoplay'}
-                className="bg-black/60 backdrop-blur-md text-white/80 hover:text-white p-1.5 rounded-full border border-white/10 transition-colors"
+                className="bg-black/60 backdrop-blur-md text-white/80 hover:text-white p-1.5 rounded-full border border-white/10 transition-colors cursor-pointer"
               >
                 {isAutoPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
               </button>
@@ -200,7 +193,7 @@ export default function LayoutsSection({ onOpenDeviceModal }: LayoutsSectionProp
                   key={index}
                   onClick={() => handleSelect(index)}
                   aria-label={`Go to slide ${index + 1}`}
-                  className={`h-2.5 rounded-full transition-all duration-300 ${
+                  className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
                     currentIndex === index
                       ? 'w-8 bg-white'
                       : 'w-2.5 bg-neutral-600 hover:bg-neutral-400'
@@ -213,10 +206,7 @@ export default function LayoutsSection({ onOpenDeviceModal }: LayoutsSectionProp
 
         {/* Thumbnail Selector Strip */}
         <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 0.4, delay: 0.2 }}
+          {...spawnHeadingProps(0.18)}
           className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3"
         >
           {layouts.map((item, index) => {
@@ -225,7 +215,7 @@ export default function LayoutsSection({ onOpenDeviceModal }: LayoutsSectionProp
               <button
                 key={index}
                 onClick={() => handleSelect(index)}
-                className={`relative group text-left rounded-xl overflow-hidden border-2 transition-all duration-300 ${
+                className={`relative group text-left rounded-xl overflow-hidden border-2 transition-all duration-300 cursor-pointer ${
                   isActive
                     ? 'border-neutral-900 dark:border-white shadow-lg scale-[1.02]'
                     : 'border-transparent opacity-60 hover:opacity-100 hover:border-neutral-300 dark:hover:border-neutral-700'

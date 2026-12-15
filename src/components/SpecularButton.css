@@ -82,6 +82,7 @@
 .specular-button__label {
   position: relative;
   z-index: 2;
+  cursor: inherit;
 }
 
 /* Fallback styling when WebGL context cannot be created */

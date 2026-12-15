@@ -4,6 +4,7 @@ import {
 } from 'lucide-react'
 import { Facebook, GitHub as Github, Mail, Flag } from 'react-feather'
 import SpecularButton from "@/components/SpecularButton"
+import { MOTION_EASE, MOTION_VIEWPORT, spawnHeadingProps } from "@/lib/motion"
 
 interface ContactSectionProps {
   formData: { name: string; email: string; message: string }
@@ -20,17 +21,20 @@ const containerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.1
+      staggerChildren: 0.08,
+      delayChildren: 0.06,
     }
   }
 }
 
 const itemVariants = {
-  hidden: { opacity: 0, x: -20 },
+  hidden: { opacity: 0, x: -20, y: 10, filter: 'blur(5px)' },
   visible: { 
     opacity: 1, 
     x: 0,
-    transition: { duration: 0.5, ease: "easeOut" }
+    y: 0,
+    filter: 'blur(0px)',
+    transition: { duration: 0.6, ease: MOTION_EASE }
   }
 } as const
 
@@ -82,9 +86,7 @@ export default function ContactSection({
           {/* Left Side: Info & Socials */}
           <div className="lg:col-span-2 space-y-10">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.2 }}
+              {...spawnHeadingProps(0)}
             >
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white mb-4 sm:mb-6">
                 Let's <span className="text-shamrock-500">Connect</span>
@@ -98,7 +100,7 @@ export default function ContactSection({
               variants={containerVariants}
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: false, amount: 0.2 }}
+              viewport={MOTION_VIEWPORT}
               className="space-y-4"
             >
               {socialLinks.map((link, i) => (
@@ -131,9 +133,10 @@ export default function ContactSection({
           {/* Right Side: Form */}
           <div className="lg:col-span-3">
             <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: false, amount: 0.2 }}
+              initial={{ opacity: 0, x: 24, y: 12, scale: 0.98, filter: 'blur(6px)' }}
+              whileInView={{ opacity: 1, x: 0, y: 0, scale: 1, filter: 'blur(0px)' }}
+              viewport={MOTION_VIEWPORT}
+              transition={{ duration: 0.65, delay: 0.1, ease: MOTION_EASE }}
               className="relative p-1"
             >
               {/* Decorative background */}
@@ -254,7 +257,7 @@ export default function ContactSection({
                   proximity={250}
                   autoAnimate={false}
                   disabled={formStatus === 'loading' || cooldown > 0}
-                  className="w-full"
+                  className="w-full cursor-pointer"
                 >
                   {formStatus === 'loading' ? (
                     <span className="inline-flex items-center gap-2">

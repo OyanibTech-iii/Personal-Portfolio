@@ -1,5 +1,8 @@
 import { useState, useEffect, useCallback } from 'react'
+import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'framer-motion'
+import { MOTION_EASE, MOTION_VIEWPORT } from '@/lib/motion'
+import { setSmoothScrollPaused } from '@/lib/smooth-scroll'
 import { ImageWithSkeleton } from './ui/image-with-skeleton'
 import { ChevronLeft, ChevronRight, Maximize2, X, Images, LayoutGrid, Layers, ExternalLink } from 'lucide-react'
 
@@ -88,27 +91,29 @@ export default function WorkshopsSection() {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.1,
+        staggerChildren: 0.1,
+        delayChildren: 0.06,
       },
     },
   }
 
   const headerVariants = {
-    hidden: { opacity: 0, y: 30 },
+    hidden: { opacity: 0, y: 26, filter: 'blur(6px)' },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.6, ease: [0.25, 0.4, 0.25, 1] as const },
+      filter: 'blur(0px)',
+      transition: { duration: 0.65, ease: MOTION_EASE },
     },
   }
 
   const tabVariants = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { opacity: 0, y: 18, filter: 'blur(4px)' },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.5, ease: "easeOut" as const },
+      filter: 'blur(0px)',
+      transition: { duration: 0.55, ease: MOTION_EASE },
     },
   }
 
@@ -140,6 +145,7 @@ export default function WorkshopsSection() {
   useEffect(() => {
     if (!selectedGallery) return
 
+    setSmoothScrollPaused(true)
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'ArrowLeft') handlePrevImage()
       else if (e.key === 'ArrowRight') handleNextImage()
@@ -147,7 +153,10 @@ export default function WorkshopsSection() {
     }
 
     window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
+    return () => {
+      setSmoothScrollPaused(false)
+      window.removeEventListener('keydown', handleKeyDown)
+    }
   }, [selectedGallery, handlePrevImage, handleNextImage])
 
   const categories: { id: ProgramCategory; label: string }[] = [
@@ -167,7 +176,7 @@ export default function WorkshopsSection() {
       id="workshops"
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: false, amount: 0.15 }}
+      viewport={MOTION_VIEWPORT}
       variants={containerVariants}
       className="mt-20 py-12"
     >
@@ -552,9 +561,11 @@ export default function WorkshopsSection() {
       </div>
 
       {/* Lightbox Image Modal */}
-      <AnimatePresence>
-        {selectedGallery && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {selectedGallery && (
+              <div data-lenis-prevent className="fixed inset-0 z-50 flex items-center justify-center p-4">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -659,7 +670,9 @@ export default function WorkshopsSection() {
             </motion.div>
           </div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+          document.body
+        )}
     </motion.section>
   )
 }

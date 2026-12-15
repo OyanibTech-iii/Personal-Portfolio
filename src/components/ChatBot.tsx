@@ -131,7 +131,7 @@ export default function ChatFlame() {
             </div>
 
             {/* Messages */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-3 max-h-[400px]">
+            <div data-lenis-prevent className="flex-1 overflow-y-auto p-4 space-y-3 max-h-[400px]">
               {messages.map((msg) => (
                 <motion.div
                   key={msg.id}

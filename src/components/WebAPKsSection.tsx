@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Button } from './ui/button'
 import CtaButton from './CtaButton'
+import { spawnHeadingProps, spawnCardProps } from '@/lib/motion'
 
 export default function WebAPKsSection() {
   const [showAll, setShowAll] = useState(false)
@@ -43,15 +44,10 @@ export default function WebAPKsSection() {
       <div className="mx-auto max-w-5xl">
         <div className="flex flex-col items-center text-center mb-8 sm:mb-12">
           <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
+            {...spawnHeadingProps(0)}
             className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight">Web Applications</motion.h2>
           <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
-            transition={{ delay: 0.1 }}
+            {...spawnHeadingProps(0.08)}
             className="mt-3 sm:mt-4 text-neutral-600 dark:text-neutral-400 max-w-2xl text-balance text-sm sm:text-base md:text-lg">
             High-performance Progressive Web Apps (PWAs) built with modern frameworks to deliver native-like experiences.
           </motion.p>
@@ -62,10 +58,7 @@ export default function WebAPKsSection() {
             return (
               <motion.div 
                 key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.15 }}
-                transition={{ delay: i * 0.1 }}
+                {...spawnCardProps(i)}
                 className="group relative flex flex-col rounded-2xl sm:rounded-3xl border border-neutral-200/80 bg-white p-6 sm:p-8 shadow-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-xl dark:border-neutral-800/80 dark:bg-neutral-900/40 backdrop-blur-sm"
               >
                 <div className="mb-6 flex flex-wrap gap-2">
@@ -104,9 +97,7 @@ export default function WebAPKsSection() {
 
         {apks.length > 4 && (
           <motion.div 
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: false, amount: 0.2 }}
+            {...spawnHeadingProps(0.1)}
             className="mt-8 text-center"
           >
             <Button
@@ -120,9 +111,7 @@ export default function WebAPKsSection() {
         )}
 
         <motion.div 
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: false, amount: 0.2 }}
+          {...spawnHeadingProps(0.12)}
           className="mt-12 text-center"
         >
           <p className="text-sm font-medium text-neutral-500 dark:text-neutral-500 animate-pulse">

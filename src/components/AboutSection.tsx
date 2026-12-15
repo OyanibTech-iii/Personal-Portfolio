@@ -1,5 +1,7 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'framer-motion'
+import { MOTION_EASE, MOTION_VIEWPORT } from '@/lib/motion'
 import { FaGithub, FaBehance, FaChevronDown, FaChevronUp, FaChevronRight } from 'react-icons/fa'
 import { SiTryhackme } from 'react-icons/si'
 import { Radar, RadarChart, PolarGrid, PolarAngleAxis, ResponsiveContainer, Tooltip, BarChart, Bar, XAxis, YAxis, Cell, LabelList } from 'recharts'
@@ -223,16 +225,17 @@ export default function AboutSection({ onOpenCertModal }: AboutSectionProps) {
     <section id="about" className="relative isolate overflow-hidden rounded-3xl bg-white/70 p-5 sm:p-8 md:p-12 backdrop-blur-sm transition-colors duration-300 dark:bg-neutral-900/50">
       <div className="mx-auto grid max-w-5xl grid-cols-1 items-start gap-12 md:grid-cols-3">
         <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 0.5 }}
+          initial={{ opacity: 0, x: -24, filter: 'blur(6px)' }}
+          whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
+          viewport={MOTION_VIEWPORT}
+          transition={{ duration: 0.65, ease: MOTION_EASE }}
           className="md:col-span-1 space-y-6"
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={{ opacity: 0, scale: 0.94 }}
             whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: false, amount: 0.2 }}
+            viewport={MOTION_VIEWPORT}
+            transition={{ duration: 0.6, ease: MOTION_EASE }}
             className="w-full"
           >
             <div className="relative w-full aspect-square rounded-2xl overflow-hidden border border-neutral-200/60 dark:border-neutral-800/60 bg-neutral-100/50 dark:bg-neutral-900/50 shadow-sm">
@@ -248,10 +251,10 @@ export default function AboutSection({ onOpenCertModal }: AboutSectionProps) {
           </motion.div>
           
           <motion.div
-            initial={{ opacity: 0, y: scrollDirection === 'down' ? 15 : -15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
-            transition={{ duration: 0.4, delay: 0.1 }}
+            initial={{ opacity: 0, y: scrollDirection === 'down' ? 18 : -18, filter: 'blur(4px)' }}
+            whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            viewport={MOTION_VIEWPORT}
+            transition={{ duration: 0.55, delay: 0.1, ease: MOTION_EASE }}
             className="flex flex-wrap items-center justify-center gap-3"
           >
             {displayedLinks.map((link) => {
@@ -273,6 +276,7 @@ export default function AboutSection({ onOpenCertModal }: AboutSectionProps) {
                   proximity={250}
                   autoAnimate={false}
                   onClick={() => window.open(link.url, '_blank', 'noreferrer')}
+                  className="cursor-pointer"
                 >
                   <span className="inline-flex items-center gap-2">
                     {link.imageSrc ? (
@@ -312,13 +316,13 @@ export default function AboutSection({ onOpenCertModal }: AboutSectionProps) {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.85, y: scrollDirection === 'down' ? 25 : -25 }}
-            whileInView={{ opacity: 1, scale: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
+            initial={{ opacity: 0, scale: 0.94, y: scrollDirection === 'down' ? 24 : -24, filter: 'blur(6px)' }}
+            whileInView={{ opacity: 1, scale: 1, y: 0, filter: 'blur(0px)' }}
+            viewport={MOTION_VIEWPORT}
             transition={{
-              duration: 0.6,
-              delay: scrollDirection === 'down' ? 0.2 : 0.1,
-              ease: [0.22, 1, 0.36, 1],
+              duration: 0.65,
+              delay: 0.18,
+              ease: MOTION_EASE,
             }}
             whileHover={{ scale: 1.02 }}
             className="h-64 w-full rounded-2xl bg-neutral-50/60 dark:bg-neutral-950/20 p-2 border border-neutral-200/60 dark:border-neutral-800/60 transition-colors duration-300"
@@ -355,10 +359,10 @@ export default function AboutSection({ onOpenCertModal }: AboutSectionProps) {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, x: 30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
+          initial={{ opacity: 0, x: 24, filter: 'blur(6px)' }}
+          whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
+          viewport={MOTION_VIEWPORT}
+          transition={{ duration: 0.65, delay: 0.08, ease: MOTION_EASE }}
           className="md:col-span-2"
         >
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white">Professional Profile</h2>
@@ -375,13 +379,13 @@ export default function AboutSection({ onOpenCertModal }: AboutSectionProps) {
 
           <div className="mt-8 sm:mt-12 grid gap-6 sm:grid-cols-2">
             <motion.div
-              initial={{ opacity: 0, y: scrollDirection === 'down' ? 30 : -30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.2 }}
+              initial={{ opacity: 0, y: 28, scale: 0.98, filter: 'blur(6px)' }}
+              whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+              viewport={MOTION_VIEWPORT}
               transition={{
-                duration: 0.5,
-                delay: scrollDirection === 'down' ? 0.1 : 0.25,
-                ease: [0.22, 1, 0.36, 1],
+                duration: 0.6,
+                delay: 0.1,
+                ease: MOTION_EASE,
               }}
               whileHover={{ y: -4 }}
               className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-neutral-50 dark:bg-neutral-950/30 border border-neutral-200 dark:border-neutral-800 shadow-sm transition-all duration-300 hover:shadow-md"
@@ -396,13 +400,13 @@ export default function AboutSection({ onOpenCertModal }: AboutSectionProps) {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, y: scrollDirection === 'down' ? 30 : -30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.2 }}
+              initial={{ opacity: 0, y: 28, scale: 0.98, filter: 'blur(6px)' }}
+              whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+              viewport={MOTION_VIEWPORT}
               transition={{
-                duration: 0.5,
-                delay: scrollDirection === 'down' ? 0.25 : 0.1,
-                ease: [0.22, 1, 0.36, 1],
+                duration: 0.6,
+                delay: 0.2,
+                ease: MOTION_EASE,
               }}
               whileHover={{ y: -4 }}
               className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-neutral-50 dark:bg-neutral-950/30 border border-neutral-200 dark:border-neutral-800 shadow-sm transition-all duration-300 hover:shadow-md"
@@ -452,10 +456,10 @@ export default function AboutSection({ onOpenCertModal }: AboutSectionProps) {
       
       <div ref={accreditationsRef} className="mx-auto mt-16 max-w-5xl scroll-mt-24">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5 }}
+          initial={{ opacity: 0, y: 20, filter: 'blur(4px)' }}
+          whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          viewport={MOTION_VIEWPORT}
+          transition={{ duration: 0.55, ease: MOTION_EASE }}
           className="mb-8 flex items-center justify-start"
         >
           <SpecularButton
@@ -553,39 +557,43 @@ export default function AboutSection({ onOpenCertModal }: AboutSectionProps) {
       </div>
 
       {/* Floating Mobile Collapse Pill */}
-      <AnimatePresence>
-        {showAccreditations && isFloatingPillVisible && (
-          <motion.div
-            initial={{ opacity: 0, y: 25, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            transition={{ duration: 0.2 }}
-            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 md:hidden pointer-events-auto"
-          >
-            <SpecularButton
-              size="sm"
-              radius={24}
-              tintOpacity={0}
-              blur={0}
-              lineColor="#ffffff"
-              baseColor="#18181b"
-              intensity={1.2}
-              shineSize={14}
-              shineFade={35}
-              thickness={1.2}
-              followMouse={false}
-              autoAnimate={true}
-              onClick={() => handleCollapseAccreditations(true)}
-              className="cursor-pointer shadow-2xl"
-            >
-              <span className="inline-flex items-center gap-2 font-semibold text-xs py-0.5 px-1">
-                <span>Hide Accreditations</span>
-                <FaChevronUp className="h-3 w-3" />
-              </span>
-            </SpecularButton>
-          </motion.div>
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {showAccreditations && isFloatingPillVisible && (
+              <motion.div
+                initial={{ opacity: 0, y: 25, scale: 0.95 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 20, scale: 0.95 }}
+                transition={{ duration: 0.2 }}
+                className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 md:hidden pointer-events-auto"
+              >
+                <SpecularButton
+                  size="sm"
+                  radius={24}
+                  tintOpacity={0}
+                  blur={0}
+                  lineColor="#ffffff"
+                  baseColor="#18181b"
+                  intensity={1.2}
+                  shineSize={14}
+                  shineFade={35}
+                  thickness={1.2}
+                  followMouse={false}
+                  autoAnimate={true}
+                  onClick={() => handleCollapseAccreditations(true)}
+                  className="cursor-pointer shadow-2xl"
+                >
+                  <span className="inline-flex items-center gap-2 font-semibold text-xs py-0.5 px-1">
+                    <span>Hide Accreditations</span>
+                    <FaChevronUp className="h-3 w-3" />
+                  </span>
+                </SpecularButton>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </section>
   )
 }

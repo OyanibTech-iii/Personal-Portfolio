@@ -1,11 +1,14 @@
 import { useState, useEffect, lazy, Suspense } from 'react'
 import { Routes, Route } from 'react-router-dom'
+import { MotionConfig } from 'framer-motion'
 import { SpeedInsights } from '@vercel/speed-insights/react'
 import emailjs from '@emailjs/browser'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import Footer from './components/Footer'
 import ToastNotification from './components/ToastNotification'
+import { ScrollProgressBar, SectionReveal } from './components/ui/motion-primitives'
+import { initSmoothScroll, setSmoothScrollPaused } from './lib/smooth-scroll'
 
 // Lazy-loaded sections to reduce initial bundle size and optimize LCP/FCP
 const AboutSection = lazy(() => import('./components/AboutSection'))
@@ -53,19 +56,33 @@ function Portfolio() {
   const [toast, setToast] = useState<{ type: 'success' | 'error'; message: string } | null>(null)
   const [cooldown, setCooldown] = useState(0)
 
+  // Initialize Lenis smooth scrolling
+  useEffect(() => {
+    return initSmoothScroll()
+  }, [])
+
   // Initialize EmailJS
   useEffect(() => {
     emailjs.init('gpNvhzI1YO36ma29S') // Replace with your EmailJS public key
   }, [])
 
+  const isAnyModalOpen = modalOpen || Boolean(downloadModalProject)
+
   useEffect(() => {
-    // prevent body scroll when modal is open
-    if (modalOpen) document.body.style.overflow = 'hidden'
-    else document.body.style.overflow = ''
-    return () => {
+    // prevent body scroll and pause Lenis when modal is open
+    if (isAnyModalOpen) {
+      document.body.style.overflow = 'hidden'
+      setSmoothScrollPaused(true)
+    } else {
       document.body.style.overflow = ''
     }
-  }, [modalOpen])
+    return () => {
+      document.body.style.overflow = ''
+      if (isAnyModalOpen) {
+        setSmoothScrollPaused(false)
+      }
+    }
+  }, [isAnyModalOpen])
 
   // Auto-clear error messages after 2 seconds
   useEffect(() => {
@@ -206,33 +223,60 @@ function Portfolio() {
 
   return (
     <div className="min-h-dvh bg-background text-foreground">
+      <ScrollProgressBar />
       <Header />
       <main className="mx-auto max-w-6xl px-6">
         <section id="home">
           <Hero />
         </section>
         <Suspense fallback={<SectionSkeleton />}>
-          <AboutSection onOpenCertModal={openCertModal} />
-          <WorkshopsSection />
-          <GraphicsSection onOpenDeviceModal={openDeviceModal} />
-          <FacebookSection />
-          <LayoutsSection onOpenDeviceModal={openDeviceModal} />
-          <WebAPKsSection />
-          <ThirdGenSection />
-          <YouTubeTutorialsSection />
-          <ReactNativeAppsSection onOpenDownloadModal={openDownloadModal} />
-          <JavaAppsSection onOpenDownloadModal={openDownloadModal} />
-          <PythonAppsSection onOpenDownloadModal={openDownloadModal} />
-          <NetworkingSection />
-          <ContactSection
-            formData={formData}
-            formStatus={formStatus}
-            formMessage={formMessage}
-            errors={errors}
-            cooldown={cooldown}
-            onFormChange={handleFormChange}
-            onFormSubmit={handleFormSubmit}
-          />
+          <SectionReveal>
+            <AboutSection onOpenCertModal={openCertModal} />
+          </SectionReveal>
+          <SectionReveal>
+            <WorkshopsSection />
+          </SectionReveal>
+          <SectionReveal>
+            <GraphicsSection onOpenDeviceModal={openDeviceModal} />
+          </SectionReveal>
+          <SectionReveal>
+            <FacebookSection />
+          </SectionReveal>
+          <SectionReveal>
+            <LayoutsSection onOpenDeviceModal={openDeviceModal} />
+          </SectionReveal>
+          <SectionReveal>
+            <WebAPKsSection />
+          </SectionReveal>
+          <SectionReveal>
+            <ThirdGenSection />
+          </SectionReveal>
+          <SectionReveal>
+            <YouTubeTutorialsSection />
+          </SectionReveal>
+          <SectionReveal>
+            <ReactNativeAppsSection onOpenDownloadModal={openDownloadModal} />
+          </SectionReveal>
+          <SectionReveal>
+            <JavaAppsSection onOpenDownloadModal={openDownloadModal} />
+          </SectionReveal>
+          <SectionReveal>
+            <PythonAppsSection onOpenDownloadModal={openDownloadModal} />
+          </SectionReveal>
+          <SectionReveal>
+            <NetworkingSection />
+          </SectionReveal>
+          <SectionReveal>
+            <ContactSection
+              formData={formData}
+              formStatus={formStatus}
+              formMessage={formMessage}
+              errors={errors}
+              cooldown={cooldown}
+              onFormChange={handleFormChange}
+              onFormSubmit={handleFormSubmit}
+            />
+          </SectionReveal>
         </Suspense>
       </main>
       <Footer />
@@ -249,7 +293,7 @@ function Portfolio() {
 
 export default function App() {
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <Suspense fallback={<SectionSkeleton />}>
         <Routes>
           <Route path="/" element={<Portfolio />} />
@@ -259,6 +303,6 @@ export default function App() {
         </Routes>
       </Suspense>
       <SpeedInsights />
-    </>
+    </MotionConfig>
   )
 }

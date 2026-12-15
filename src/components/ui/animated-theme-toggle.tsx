@@ -14,7 +14,7 @@ const ThemeOption = ({label, icon, selected, onSelect }: { value: Theme; label: 
   return (
     <button
       className={cn(
-        "flex items-center gap-2 w-full px-3 py-2 rounded-md text-sm transition-colors",
+        "flex items-center gap-2 w-full px-3 py-2 rounded-md text-sm transition-colors cursor-pointer",
         selected
           ? "bg-gray-200 text-foreground dark:bg-neutral-800 dark:text-white"
           : "text-neutral-600 hover:bg-gray-100 hover:text-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-white"

@@ -3,23 +3,27 @@ import { motion, AnimatePresence, type Variants } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
 import multilayerSwitch from '../assets/multilayer-switch.webp'
 import routerImg from '../assets/router.webp'
+import { MOTION_EASE, MOTION_VIEWPORT, spawnHeadingProps } from '@/lib/motion'
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.1
+      staggerChildren: 0.08,
+      delayChildren: 0.05,
     }
   }
 }
 
 const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 24, scale: 0.98, filter: 'blur(6px)' },
   visible: { 
     opacity: 1, 
     y: 0,
-    transition: { duration: 0.5, ease: "easeOut" }
+    scale: 1,
+    filter: 'blur(0px)',
+    transition: { duration: 0.6, ease: MOTION_EASE }
   }
 }
 
@@ -98,9 +102,7 @@ export default function NetworkingSection() {
     <section id="networking" className="mt-20 py-12">
       <div className="mx-auto max-w-6xl px-6">
         <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.2 }}
+          {...spawnHeadingProps(0)}
           className="mb-8 sm:mb-12"
         >
           <div className="flex items-center gap-3 mb-2 sm:mb-4">
@@ -119,7 +121,7 @@ export default function NetworkingSection() {
               variants={containerVariants}
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: false, amount: 0.15 }}
+              viewport={MOTION_VIEWPORT}
             >
               <h3 className="text-lg sm:text-xl font-semibold mb-4 sm:mb-6 flex items-center gap-2 text-neutral-800 dark:text-neutral-200">
                 Network Fundamentals
@@ -139,7 +141,7 @@ export default function NetworkingSection() {
                     >
                       <button
                         onClick={() => setOpenFundamental(isOpen ? null : item.title)}
-                        className="w-full flex items-center justify-between gap-3 p-5 text-left"
+                        className="w-full flex items-center justify-between gap-3 p-5 text-left cursor-pointer"
                         aria-expanded={isOpen}
                       >
                         <div className="relative">
@@ -187,7 +189,7 @@ export default function NetworkingSection() {
               variants={containerVariants}
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: false, amount: 0.15 }}
+              viewport={MOTION_VIEWPORT}
             >
               <h3 className="text-lg sm:text-xl font-semibold mb-4 sm:mb-6 flex items-center gap-2 text-neutral-800 dark:text-neutral-200">
                 IP Addressing & Subnetting
@@ -212,7 +214,7 @@ export default function NetworkingSection() {
               variants={containerVariants}
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: false, amount: 0.15 }}
+              viewport={MOTION_VIEWPORT}
             >
               <h3 className="text-lg sm:text-xl font-semibold mb-4 sm:mb-6 flex items-center gap-2 text-neutral-800 dark:text-neutral-200">
                 Key Protocols
@@ -235,9 +237,10 @@ export default function NetworkingSection() {
           <div className="space-y-12">
             {/* Devices */}
             <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: false, amount: 0.15 }}
+              initial={{ opacity: 0, x: 24, filter: 'blur(6px)' }}
+              whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
+              viewport={MOTION_VIEWPORT}
+              transition={{ duration: 0.65, ease: MOTION_EASE }}
             >
               <h3 className="text-lg sm:text-xl font-semibold mb-4 sm:mb-6 flex items-center gap-2 text-neutral-800 dark:text-neutral-200">
                 Hardware
@@ -256,7 +259,7 @@ export default function NetworkingSection() {
                     >
                       <button
                         onClick={() => setOpenDevice(isOpen ? null : device.id)}
-                        className="w-full flex items-center justify-between gap-3 p-4 text-left"
+                        className="w-full flex items-center justify-between gap-3 p-4 text-left cursor-pointer"
                         aria-expanded={isOpen}
                       >
                         <div>
@@ -313,9 +316,10 @@ export default function NetworkingSection() {
 
             {/* Tools */}
             <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: false, amount: 0.15 }}
+              initial={{ opacity: 0, x: 24, filter: 'blur(6px)' }}
+              whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
+              viewport={MOTION_VIEWPORT}
+              transition={{ duration: 0.65, delay: 0.1, ease: MOTION_EASE }}
               className="p-6 rounded-2xl border border-neutral-200/70 bg-white/60 dark:border-neutral-800/70 dark:bg-neutral-900/50 backdrop-blur-md"
             >
               <h3 className="text-lg font-bold mb-6 text-neutral-900 dark:text-white">
