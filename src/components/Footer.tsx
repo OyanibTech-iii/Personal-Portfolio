@@ -1,10 +1,11 @@
 import { Footer7 } from "./ui/footer-7";
 import { FaFacebook, FaGithub, FaInstagram, FaLinkedin, FaFlag } from "react-icons/fa";
+import logoImg from "../assets/logo.webp";
 
 export default function Footer() {
   const logo = {
     url: "#home",
-    src: "/logo.png",
+    src: logoImg,
     alt: "Pacifico M. Oyanib III Logo",
     title: "Pacifico",
   };

@@ -477,7 +477,7 @@ export default function AboutSection({ onOpenCertModal }: AboutSectionProps) {
           >
             <span className="inline-flex items-center gap-2.5 font-bold text-sm sm:text-base">
               <span>Accreditations</span>
-              <span className="rounded-full bg-neutral-100/20 px-2 py-0.5 text-xs font-semibold text-neutral-200 border border-neutral-400/20">
+              <span className="rounded-full bg-neutral-900/10 px-2 py-0.5 text-xs font-semibold text-neutral-900 border border-neutral-900/15 dark:bg-neutral-100/20 dark:text-neutral-200 dark:border-neutral-400/20">
                 {certificates.length}
               </span>
               {showAccreditations ? (

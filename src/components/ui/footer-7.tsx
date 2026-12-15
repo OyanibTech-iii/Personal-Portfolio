@@ -82,8 +82,15 @@ export const Footer7 = ({
           <div className="flex w-full flex-col justify-between gap-6 lg:items-start">
             {/* Logo */}
             <div className="flex items-center gap-2 lg:justify-start">
-              <a href={logo.url} className="flex items-center">
-                <span className="text-2xl font-bold text-neutral-600 transition-colors hover:text-shamrock-500 dark:text-neutral-300 font-clash tracking-wide">
+              <a href={logo.url} className="flex items-center gap-2.5 group">
+                {logo.src && (
+                  <img
+                    src={logo.src}
+                    alt={logo.alt}
+                    className="h-9 w-9 object-contain transition-transform duration-200 group-hover:scale-105"
+                  />
+                )}
+                <span className="text-2xl font-bold text-neutral-600 transition-colors group-hover:text-shamrock-500 dark:text-neutral-300 font-clash tracking-wide">
                   {logo.title}
                 </span>
               </a>

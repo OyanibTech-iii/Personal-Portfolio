@@ -3,6 +3,7 @@ import { createPortal } from "react-dom"
 import { motion, AnimatePresence } from "framer-motion"
 import { Menu, X } from "lucide-react"
 import { AnimatedThemeToggle } from "./ui/animated-theme-toggle"
+import logoImg from "../assets/logo.webp"
 
 const navItems = [
   { label: 'Home', href: '#home' },
@@ -160,8 +161,15 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-neutral-200/80 bg-white/70 backdrop-blur-md transition-colors duration-300 dark:border-neutral-800 dark:bg-neutral-950/60">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <a href="#home" onClick={(e) => handleNavClick(e, '#home')} className="flex items-center">
-            <span className="ml-2 text-2xl font-bold text-neutral-600 transition-colors hover:text-shamrock-500 dark:text-neutral-300 font-clash tracking-wide">pacifico</span>
+        <a href="#home" onClick={(e) => handleNavClick(e, '#home')} className="flex items-center gap-2.5 group">
+          <img
+            src={logoImg}
+            alt="Pacifico M. Oyanib III Logo"
+            className="h-9 w-9 object-contain transition-transform duration-200 group-hover:scale-105"
+          />
+          <span className="text-2xl font-bold text-neutral-600 transition-colors group-hover:text-shamrock-500 dark:text-neutral-300 font-clash tracking-wide">
+            pacifico
+          </span>
         </a>
         
         {/* Desktop Navigation */}
