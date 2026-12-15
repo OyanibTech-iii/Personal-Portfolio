@@ -6,12 +6,16 @@ interface ReactNativeAppsSectionProps {
   onOpenDownloadModal: (project: { title: string; downloadLink: string }) => void
 }
 
-interface AppItem {
+interface BaseAppItem {
   title: string
   description: string
   technologies: string[]
-  downloadLink: string
+  actionLabel: string
 }
+
+type AppItem =
+  | (BaseAppItem & { actionType: 'download'; downloadLink: string })
+  | (BaseAppItem & { actionType: 'repo'; repoLink: string })
 
 export default function ReactNativeAppsSection({ onOpenDownloadModal }: ReactNativeAppsSectionProps) {
   const apps: AppItem[] = [
@@ -19,7 +23,17 @@ export default function ReactNativeAppsSection({ onOpenDownloadModal }: ReactNat
       title: 'Growfico Mobile',
       description: 'The React Native mobile version of Growfico, designed for on-the-go agriculture management. Features real-time crop monitoring, sustainability tracking, and offline data support.',
       technologies: ['React Native', 'TypeScript', 'Redux', 'Native Modules'],
+      actionType: 'download',
+      actionLabel: 'Download APK (Release)',
       downloadLink: 'https://github.com/OyanibTech-iii/OyanibTech-iii-APPDEV_B_OYANIB/releases/download/v1.0.0/app-release.apk'
+    },
+    {
+      title: 'zhs4tra — Image Metadata Stripper',
+      description: 'A zero-telemetry cybersecurity and OPSEC CLI tool written in 100% safe Rust for Linux and Windows. Removes EXIF, GPS coordinates, camera serials, XMP, IPTC, and ICC metadata via dual pixel re-encoding and lossless chunk stripping, with post-sanitization verification, zero-fill scrubs, filename randomization, and timestamp zeroing.',
+      technologies: ['Cybersecurity', 'Rust', 'CLI', 'OPSEC'],
+      actionType: 'repo',
+      actionLabel: 'View Repository on GitHub',
+      repoLink: 'https://github.com/OyanibTech-iii/image-striper'
     }
   ]
 
@@ -29,19 +43,19 @@ export default function ReactNativeAppsSection({ onOpenDownloadModal }: ReactNat
         <div className="flex flex-col items-center text-center mb-8 sm:mb-12">
           <motion.h2 
             {...spawnHeadingProps(0)}
-            className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight">React Native CLI Apps</motion.h2>
+            className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight">React Native & CLI Apps</motion.h2>
           <motion.p 
             {...spawnHeadingProps(0.08)}
             className="mt-3 sm:mt-4 text-neutral-600 dark:text-neutral-400 max-w-2xl text-balance text-sm sm:text-base md:text-lg">
-            High-performance mobile applications built with React Native CLI, focusing on native efficiency and cross-platform consistency.
+            High-performance mobile applications built with React Native CLI alongside security-focused command-line tools engineered for native efficiency and cross-platform reliability.
           </motion.p>
         </div>
 
-        <div className="grid grid-cols-1 gap-8 max-w-2xl mx-auto">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
           {apps.map((app, i) => {
             return (
               <motion.div 
-                key={i}
+                key={app.title}
                 {...spawnCardProps(i)}
                 className="group relative flex flex-col rounded-2xl sm:rounded-3xl border border-neutral-200/80 bg-white p-6 sm:p-8 shadow-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-xl dark:border-neutral-800/80 dark:bg-neutral-900/40 backdrop-blur-sm"
               >
@@ -63,14 +77,27 @@ export default function ReactNativeAppsSection({ onOpenDownloadModal }: ReactNat
                 </div>
 
                 <div className="mt-8">
-                  <CtaButton
-                    variant="download"
-                    fullWidth
-                    size="md"
-                    onClick={() => onOpenDownloadModal({ title: app.title, downloadLink: app.downloadLink })}
-                  >
-                    Download APK (Release)
-                  </CtaButton>
+                  {app.actionType === 'download' ? (
+                    <CtaButton
+                      variant="download"
+                      fullWidth
+                      size="md"
+                      onClick={() => onOpenDownloadModal({ title: app.title, downloadLink: app.downloadLink })}
+                    >
+                      {app.actionLabel}
+                    </CtaButton>
+                  ) : (
+                    <CtaButton
+                      href={app.repoLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      variant="visit"
+                      fullWidth
+                      size="md"
+                    >
+                      {app.actionLabel}
+                    </CtaButton>
+                  )}
                 </div>
               </motion.div>
             )

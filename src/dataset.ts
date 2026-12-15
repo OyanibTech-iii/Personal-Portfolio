@@ -40,7 +40,7 @@ export const chatSuggestions: ChatSuggestion[] = [
     response:
       "Pacifico's technical stack spans modern frontend, backend, databases, and creative design tools:\n\n" +
       "- Frontend: React 19, Next.js, TypeScript, JavaScript, Tailwind CSS, Framer Motion\n" +
-      "- Backend: Laravel, Symfony, Vanilla PHP, Node.js, Python, Java, RESTful APIs\n" +
+      "- Backend & Systems: Laravel, Symfony, Vanilla PHP, Node.js, Python, Java, Rust (CLI), RESTful APIs\n" +
       "- Databases: MySQL, PostgreSQL, SQLite\n" +
       "- Mobile: React Native CLI, Android SDK\n" +
       "- Design & Creative: Figma, Affinity Suite, Adobe Photoshop, Adobe Illustrator\n" +
@@ -171,7 +171,7 @@ export function getBotResponse(rawInput: string): string {
   // ==========================================
   const techPatterns = [
     /\b(tech|stack|technologies|languages?|frameworks?|tools?|skills?|skillset)\b/,
-    /\b(react|typescript|javascript|python|laravel|symfony|php|vanilla\s*php|mysql|affinity|photoshop|illustrator|figma|java|cisco|tailwind|node|docker|git)\b/,
+    /\b(react|typescript|javascript|python|laravel|symfony|php|vanilla\s*php|mysql|affinity|photoshop|illustrator|figma|java|rust|cisco|tailwind|node|docker|git)\b/,
   ]
 
   for (const pattern of techPatterns) {
@@ -179,7 +179,7 @@ export function getBotResponse(rawInput: string): string {
       return (
         "Technical Stack & Proficiencies:\n\n" +
         "- Frontend: React 19, Next.js, TypeScript, JavaScript, Tailwind CSS v4, Framer Motion\n" +
-        "- Backend: Laravel, Symfony, Vanilla PHP, Python (FastAPI/Flask), Node.js, Java\n" +
+        "- Backend & Systems: Laravel, Symfony, Vanilla PHP, Python (FastAPI/Flask), Node.js, Java, Rust (CLI)\n" +
         "- Databases: MySQL, PostgreSQL, SQLite\n" +
         "- Mobile: React Native CLI, Android SDK\n" +
         "- UI/UX & Design: Figma, Affinity Suite, Adobe Photoshop, Adobe Illustrator\n" +
@@ -265,7 +265,7 @@ export function getBotResponse(rawInput: string): string {
   // 8. PROJECTS & PORTFOLIO WORK
   // ==========================================
   const projectPatterns = [
-    /\b(projects?|portfolio|sample|work|github|apks?|apps?|tutorials?|youtube)\b/,
+    /\b(projects?|portfolio|sample|work|github|apks?|apps?|tutorials?|youtube|zhs4tra|image[- ]?stripp?er|exif|metadata|cli)\b/,
   ]
 
   for (const pattern of projectPatterns) {
@@ -274,7 +274,7 @@ export function getBotResponse(rawInput: string): string {
         "Featured Projects on this Portfolio:\n\n" +
         "- Contribution Projects: Real-world NORSU collaborative software platforms (intern.norsu.online and sms.norsu.online) as Frontend Developer & UI/UX Designer ('#contributions')\n" +
         "- Web PWAs: Weather apps, productivity tools, quote generators with offline support ('#web-apks')\n" +
-        "- Mobile Apps: React Native task and utility apps with direct APK downloads ('#mobile-apps')\n" +
+        "- React Native & CLI Apps: React Native mobile apps (Growfico Mobile) and Rust cybersecurity CLI tools (zhs4tra Image Metadata Stripper) ('#mobile-apps')\n" +
         "- Java Software: Movie booking systems and OOP desktop tools ('#java-desktop')\n" +
         "- Python Apps: Determinant matrix calculators and algorithmic solvers ('#python-apps')\n" +
         "- Graphics & Layouts: Brand identities, apparel designs, and editorial layouts ('#graphics' and '#layouts')\n" +
