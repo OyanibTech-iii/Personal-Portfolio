@@ -10,6 +10,7 @@ const navItems = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
   { label: 'Graphics', href: '#graphics' },
+  { label: 'Contributions', href: '#contributions' },
   { label: 'Web', href: '#web-apks' },
   { label: 'Contact', href: '#contact' },
 ]
@@ -24,6 +25,7 @@ const sectionMappings = [
   { id: 'youtube-tutorials', navId: 'web-apks' },
   { id: 'third-gen', navId: 'web-apks' },
   { id: 'web-apks', navId: 'web-apks' },
+  { id: 'contributions', navId: 'contributions' },
   { id: 'layouts', navId: 'graphics' },
   { id: 'facebook-posts', navId: 'graphics' },
   { id: 'graphics', navId: 'graphics' },
@@ -36,7 +38,7 @@ export default function Header() {
   const [activeSection, setActiveSection] = useState(() => {
     if (typeof window !== 'undefined' && window.location.hash) {
       const hash = window.location.hash.replace('#', '')
-      const validNavs = ['home', 'about', 'graphics', 'web-apks', 'contact']
+      const validNavs = ['home', 'about', 'graphics', 'contributions', 'web-apks', 'contact']
       if (validNavs.includes(hash)) return hash
     }
     return 'home'

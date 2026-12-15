@@ -214,7 +214,26 @@ export function getBotResponse(rawInput: string): string {
   }
 
   // ==========================================
-  // 6. CERTIFICATIONS & EDUCATION
+  // 6. CONTRIBUTION PROJECTS (NORSU COLLABORATIONS)
+  // ==========================================
+  const contributionPatterns = [
+    /\b(contribut(ion|ions|ed)?|intern\.norsu|sms\.norsu|internship\s*lifecycle|student\s*hub|student\s*portal|norsu\s*(project|projects|system|platform|team))\b/,
+  ]
+
+  for (const pattern of contributionPatterns) {
+    if (pattern.test(query)) {
+      return (
+        "Real-World Contribution Projects (NORSU & Student Software Developers):\n\n" +
+        "- Role: Frontend Developer & UI/UX Designer\n" +
+        "- NORSU Internship Lifecycle Management (https://intern.norsu.online): Real-time internship hour tracking and unified milestone timeline platform built for interns and supervisors.\n" +
+        "- NORSU Student Hub / SMS (https://sms.norsu.online): Centralized student portal bridging administrative workflows with campus services, announcements, and student accounts.\n\n" +
+        "Explore live previews and details in the 'Contribution Projects' section ('#contributions')."
+      )
+    }
+  }
+
+  // ==========================================
+  // 7. CERTIFICATIONS & EDUCATION
   // ==========================================
   const certPatterns = [
     /\b(certif(icate|ication|ied)?|credential|isc2|opswat|icip|cip|dict|ilcdb|ai\s*integration|degree|education|college|university|norsu|school)\b/,
@@ -243,7 +262,7 @@ export function getBotResponse(rawInput: string): string {
   }
 
   // ==========================================
-  // 7. PROJECTS & PORTFOLIO WORK
+  // 8. PROJECTS & PORTFOLIO WORK
   // ==========================================
   const projectPatterns = [
     /\b(projects?|portfolio|sample|work|github|apks?|apps?|tutorials?|youtube)\b/,
@@ -253,6 +272,7 @@ export function getBotResponse(rawInput: string): string {
     if (pattern.test(query)) {
       return (
         "Featured Projects on this Portfolio:\n\n" +
+        "- Contribution Projects: Real-world NORSU collaborative software platforms (intern.norsu.online and sms.norsu.online) as Frontend Developer & UI/UX Designer ('#contributions')\n" +
         "- Web PWAs: Weather apps, productivity tools, quote generators with offline support ('#web-apks')\n" +
         "- Mobile Apps: React Native task and utility apps with direct APK downloads ('#mobile-apps')\n" +
         "- Java Software: Movie booking systems and OOP desktop tools ('#java-desktop')\n" +

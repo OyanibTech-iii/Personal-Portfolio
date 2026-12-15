@@ -17,6 +17,7 @@ export default function Footer() {
         { name: "Home", href: "#home" },
         { name: "About", href: "#about" },
         { name: "Graphics", href: "#graphics" },
+        { name: "Contributions", href: "#contributions" },
         { name: "Web", href: "#web-apks" },
         { name: "Mobile", href: "#mobile-apps" },
         { name: "Networking", href: "#networking" },
@@ -26,6 +27,7 @@ export default function Footer() {
     {
       title: "Projects",
       links: [
+        { name: "Contributions", href: "#contributions" },
         { name: "Web APKs", href: "#web-apks" },
         { name: "Mobile Apps", href: "#mobile-apps" },
         { name: "Java Apps", href: "#java-desktop" },

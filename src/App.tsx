@@ -9,6 +9,7 @@ import Footer from './components/Footer'
 import ToastNotification from './components/ToastNotification'
 import { ScrollProgressBar, SectionReveal } from './components/ui/motion-primitives'
 import { initSmoothScroll, setSmoothScrollPaused } from './lib/smooth-scroll'
+import type { DeviceModalItem } from './types/portfolio'
 
 // Lazy-loaded sections to reduce initial bundle size and optimize LCP/FCP
 const AboutSection = lazy(() => import('./components/AboutSection'))
@@ -16,6 +17,7 @@ const WorkshopsSection = lazy(() => import('./components/WorkshopsSection'))
 const GraphicsSection = lazy(() => import('./components/GraphicsSection'))
 const FacebookSection = lazy(() => import('./components/FacebookSection'))
 const LayoutsSection = lazy(() => import('./components/LayoutsSection'))
+const ContributionProjectsSection = lazy(() => import('./components/ContributionProjectsSection'))
 const WebAPKsSection = lazy(() => import('./components/WebAPKsSection'))
 const ThirdGenSection = lazy(() => import('./components/ThirdGenSection'))
 const YouTubeTutorialsSection = lazy(() => import('./components/YouTubeTutorialsSection'))
@@ -45,7 +47,7 @@ function SectionSkeleton() {
 function Portfolio() {
   const [modalOpen, setModalOpen] = useState(false)
   const [modalCert, setModalCert] = useState<{ src: string; title: string; issuer: string; year: string; url?: string; description?: string } | null>(null)
-  const [modalDevice, setModalDevice] = useState<{ src: string; title: string; desc: string; images?: string[]; imageLabels?: string[] } | null>(null)
+  const [modalDevice, setModalDevice] = useState<DeviceModalItem | null>(null)
   const [downloadModalProject, setDownloadModalProject] = useState<{ title: string; downloadLink: string } | null>(null)
 
   // Contact form states
@@ -123,7 +125,7 @@ function Portfolio() {
     setTimeout(() => setModalCert(null), 200)
   }
 
-  const openDeviceModal = (d: { src: string; title: string; desc: string; images?: string[]; imageLabels?: string[] }) => {
+  const openDeviceModal = (d: DeviceModalItem) => {
     setModalDevice(d)
     setModalOpen(true)
   }
@@ -244,6 +246,9 @@ function Portfolio() {
           </SectionReveal>
           <SectionReveal>
             <LayoutsSection onOpenDeviceModal={openDeviceModal} />
+          </SectionReveal>
+          <SectionReveal>
+            <ContributionProjectsSection onOpenDeviceModal={openDeviceModal} />
           </SectionReveal>
           <SectionReveal>
             <WebAPKsSection />
