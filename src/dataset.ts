@@ -217,7 +217,7 @@ export function getBotResponse(rawInput: string): string {
   // 6. CERTIFICATIONS & EDUCATION
   // ==========================================
   const certPatterns = [
-    /\b(certif(icate|ication|ied)?|credential|isc2|degree|education|college|university|norsu|school)\b/,
+    /\b(certif(icate|ication|ied)?|credential|isc2|opswat|icip|cip|degree|education|college|university|norsu|school)\b/,
   ]
 
   for (const pattern of certPatterns) {
@@ -225,6 +225,7 @@ export function getBotResponse(rawInput: string): string {
       return (
         "Education & Professional Certifications:\n\n" +
         "- Degree: Bachelor of Information Technology from Negros Oriental State University (NORSU)\n" +
+        "- OPSWAT Academy: Introduction to Critical Infrastructure Protection (ICIP) (2026)\n" +
         "- HackForGov 5 (NIR): Regional Cybersecurity CTF Competition Certificate of Participation (DICT & CERT-PH)\n" +
         "- ISC2 Certified in Cybersecurity (CC):\n" +
         "  - Security Principles (Domain 1)\n" +

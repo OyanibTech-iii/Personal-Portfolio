@@ -16,12 +16,21 @@ import isc2Cert3Img from '../assets/isc2 cert/cc domain 3.webp'
 import isc2Cert4Img from '../assets/isc2 cert/cc domain 4.webp'
 import isc2Cert5Img from '../assets/isc2 cert/cc domain 5.webp'
 import hackForGovCertImg from '../assets/hackforgov-certificate.webp'
+import opswatCipCertImg from '../assets/introduction_to_cip.webp'
 import { Button } from './ui/button'
 import { ImageWithSkeleton } from './ui/image-with-skeleton'
 import { preloadImages } from '@/lib/image-cache'
 
+interface Certificate {
+  src: string
+  title: string
+  issuer: string
+  year: string
+  url?: string
+}
+
 interface AboutSectionProps {
-  onOpenCertModal: (cert: { src: string; title: string; issuer: string; year: string; url?: string }) => void
+  onOpenCertModal: (cert: Certificate) => void
 }
 
 interface ProfileLink {
@@ -117,7 +126,14 @@ export default function AboutSection({ onOpenCertModal }: AboutSectionProps) {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  const certificates = useMemo(() => [
+  const certificates = useMemo<Certificate[]>(() => [
+    {
+      src: opswatCipCertImg,
+      title: 'Introduction to Critical Infrastructure Protection (ICIP)',
+      issuer: 'OPSWAT Academy',
+      year: '2026',
+      url: 'https://learn.opswatacademy.com/certificate/4Woypeljpw',
+    },
     { src: hackForGovCertImg, title: 'HackForGov 5 – Negros Island Region', issuer: 'DICT & CERT-PH', year: '2026' },
     { src: certImg, title: 'Intellectual Property', issuer: 'Mindoro State University', year: '2025' },
     { src: cert2Img, title: 'Internet of Things', issuer: 'Mindoro State University', year: '2025' },
