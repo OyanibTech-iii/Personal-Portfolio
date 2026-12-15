@@ -185,10 +185,10 @@ function Portfolio() {
         'service_0cp1z94', // Replace with your EmailJS service ID
         'template_0x0k9qg', // Replace with your EmailJS template ID
         {
-          to_email: 'pacificooyanib@gmail.com',
-          // Use a verified sender address for `from_email` to avoid DMARC/SPF rewriting by Gmail
+          to_email: 'pacificodev@proton.me',
+          // Use a verified sender address for `from_email` to avoid DMARC/SPF rewriting
           from_name: formData.name,
-          from_email: 'pacificooyanib@gmail.com',
+          from_email: 'pacificodev@proton.me',
           // Set reply_to so replies go to the visitor's address and include user_email for template rendering
           reply_to: formData.email,
           user_email: formData.email,
@@ -210,13 +210,13 @@ function Portfolio() {
       // Fallback to mailto if EmailJS fails (400, 401, 403, 412)
       if (emailError?.status === 400 || emailError?.status === 401 || emailError?.status === 403 || emailError?.status === 412) {
         console.log('Falling back to mailto due to status:', emailError?.status)
-        const mailtoLink = `mailto:pacificooyanib@gmail.com?subject=${encodeURIComponent('Portfolio contact from ' + formData.name)}&body=${encodeURIComponent(formData.message + '\n\nFrom: ' + formData.name + ' <' + formData.email + '>')}`
+        const mailtoLink = `mailto:pacificodev@proton.me?subject=${encodeURIComponent('Portfolio contact from ' + formData.name)}&body=${encodeURIComponent(formData.message + '\n\nFrom: ' + formData.name + ' <' + formData.email + '>')}`
         window.location.href = mailtoLink
         return
       }
       
       setFormStatus('error')
-      setFormMessage('Failed to send message. Please check the console or use the email address directly: pacificooyanib@gmail.com')
+      setFormMessage('Failed to send message. Please check the console or use the email address directly: pacificodev@proton.me')
       setToast({ type: 'error', message: 'Failed to send email. Visit /contact for alternatives.' })
     }
   }

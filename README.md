@@ -44,7 +44,7 @@ This repository contains the source code for my professional portfolio, showcasi
 *   Intellectual Property and IoT Certifications (Mindoro State University)
 
 ## Contact Information
-*   **Email:** pacificooyanib@gmail.com
+*   **Email:** pacificodev@proton.me
 *   **Facebook:** Pacifico M. Oyanib III
 *   **GitHub:** oyanibTech-iii
 *   **Website:** [Pacifico Oyanib Portfolio](https://oyanibtech-iii.github.io/Portfolio/)

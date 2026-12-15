@@ -72,8 +72,8 @@ export default function ContactSection({
     { 
       name: 'Email', 
       icon: <Mail className="w-5 h-5" />, 
-      handle: 'pacificooyanib@gmail.com',
-      url: 'mailto:pacificooyanib@gmail.com',
+      handle: 'pacificodev@proton.me',
+      url: 'mailto:pacificodev@proton.me',
       color: 'hover:text-shamrock-600 dark:hover:text-shamrock-400'
     }
   ]

@@ -52,7 +52,7 @@ export const chatSuggestions: ChatSuggestion[] = [
       "Pacifico is available for freelance projects, contract roles, and full-time remote engineering positions.\n\n" +
       "How to get started:\n" +
       "1. Fill out the contact form located in the 'Let's Connect' section of this portfolio.\n" +
-      "2. Email directly at: pacificooyanib@gmail.com\n" +
+      "2. Email directly at: pacificodev@proton.me\n" +
       "3. Connect on LinkedIn: linkedin.com/in/pacifico-oyanib\n" +
       "4. Check code repositories on GitHub: github.com/OyanibTech-iii\n" +
       "5. View cybersecurity drills on picoCTF: learn.cylabacademy.org/users/doejohn\n\n" +
@@ -96,7 +96,7 @@ export function getBotResponse(rawInput: string): string {
         "For security and privacy reasons, personal details such as private phone numbers, residential addresses, exact birthdate, and personal credentials are kept confidential.\n\n" +
         "For all professional inquiries, project quotes, or collaborations, you can contact Pacifico through:\n" +
         "- The Contact Form on this site (scroll to 'Let's Connect')\n" +
-        "- Email: pacificooyanib@gmail.com\n" +
+        "- Email: pacificodev@proton.me\n" +
         "- LinkedIn: linkedin.com/in/pacifico-oyanib\n" +
         "- GitHub: github.com/OyanibTech-iii\n" +
         "- picoCTF: learn.cylabacademy.org/users/doejohn\n\n" +
@@ -131,7 +131,7 @@ export function getBotResponse(rawInput: string): string {
         "  Scope variation: Actual price varies depending on logo concept revisions, digital posters, social media banners, and brand packages.\n\n" +
         "- Consulting, Maintenance & Custom Modules:\n" +
         "  Initial baseline: Starting from ₱500/hour or milestone-based contracts.\n\n" +
-        "Important Note: These figures represent initial starting baselines. The actual final price depends on your project's specific scope and requirements. Reach out via the Contact form or email pacificooyanib@gmail.com for a tailored, obligation-free proposal."
+        "Important Note: These figures represent initial starting baselines. The actual final price depends on your project's specific scope and requirements. Reach out via the Contact form or email pacificodev@proton.me for a tailored, obligation-free proposal."
       )
     }
   }
@@ -275,7 +275,7 @@ export function getBotResponse(rawInput: string): string {
     if (pattern.test(query)) {
       return (
         "How to Contact Pacifico:\n\n" +
-        "- Email: pacificooyanib@gmail.com\n" +
+        "- Email: pacificodev@proton.me\n" +
         "- Contact Form: Scroll to the 'Let's Connect' section at the bottom of the page\n" +
         "- LinkedIn: linkedin.com/in/pacifico-oyanib\n" +
         "- GitHub: github.com/OyanibTech-iii\n" +
@@ -340,7 +340,7 @@ export function getBotResponse(rawInput: string): string {
 
   for (const pattern of closingPatterns) {
     if (pattern.test(query)) {
-      return "You are very welcome! If you have any project ideas or questions, please feel free to reach out via the Contact form or at pacificooyanib@gmail.com. Have a great day!"
+      return "You are very welcome! If you have any project ideas or questions, please feel free to reach out via the Contact form or at pacificodev@proton.me. Have a great day!"
     }
   }
 
