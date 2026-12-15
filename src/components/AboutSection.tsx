@@ -107,6 +107,7 @@ const focusData = [
 export default function AboutSection({ onOpenCertModal }: AboutSectionProps) {
   // Default state is hidden
   const [showAccreditations, setShowAccreditations] = useState(false)
+  const [showAllIsc2, setShowAllIsc2] = useState(false)
   const [showAllLinks, setShowAllLinks] = useState(false)
   const [scrollDirection, setScrollDirection] = useState<'down' | 'up'>('down')
   const [isFloatingPillVisible, setIsFloatingPillVisible] = useState(false)
@@ -140,12 +141,35 @@ export default function AboutSection({ onOpenCertModal }: AboutSectionProps) {
     { src: certImg, title: 'Intellectual Property', issuer: 'Mindoro State University', year: '2025' },
     { src: cert2Img, title: 'Internet of Things', issuer: 'Mindoro State University', year: '2025' },
     { src: cisspCertImg, title: 'CISSP Certification', issuer: 'Cisco', year: '2025' },
-    { src: isc2Cert1Img, title: 'Certified in Cybersecurity Domain 1', issuer: 'ISC2', year: '2026' },
-    { src: isc2Cert2Img, title: 'Certified in Cybersecurity Domain 2', issuer: 'ISC2', year: '2026' },
-    { src: isc2Cert3Img, title: 'Certified in Cybersecurity Domain 3', issuer: 'ISC2', year: '2026' },
-    { src: isc2Cert4Img, title: 'Certified in Cybersecurity Domain 4', issuer: 'ISC2', year: '2026' },
-    { src: isc2Cert5Img, title: 'Certified in Cybersecurity Domain 5', issuer: 'ISC2', year: '2026' }
+    { src: isc2Cert1Img, title: 'Domain 1 – Certified in Cybersecurity', issuer: 'ISC2', year: '2026' },
+    { src: isc2Cert2Img, title: 'Domain 2 – Certified in Cybersecurity', issuer: 'ISC2', year: '2026' },
+    { src: isc2Cert3Img, title: 'Domain 3 – Certified in Cybersecurity', issuer: 'ISC2', year: '2026' },
+    { src: isc2Cert4Img, title: 'Domain 4 – Certified in Cybersecurity', issuer: 'ISC2', year: '2026' },
+    { src: isc2Cert5Img, title: 'Domain 5 – Certified in Cybersecurity', issuer: 'ISC2', year: '2026' }
   ], [])
+
+  const isc2CertificatesCount = useMemo(
+    () => certificates.filter((c) => c.issuer === 'ISC2').length,
+    [certificates]
+  )
+
+  const displayedCertificates = useMemo(() => {
+    if (showAllIsc2) return certificates
+    let seenIsc2 = false
+    return certificates.filter((c) => {
+      if (c.issuer !== 'ISC2') return true
+      if (!seenIsc2) {
+        seenIsc2 = true
+        return true
+      }
+      return false
+    })
+  }, [certificates, showAllIsc2])
+
+  const firstIsc2Title = useMemo(
+    () => certificates.find((c) => c.issuer === 'ISC2')?.title,
+    [certificates]
+  )
 
   // Pre-cache profile and certificate images into browser and memory cache
   const handlePreload = useCallback(() => {
@@ -495,36 +519,66 @@ export default function AboutSection({ onOpenCertModal }: AboutSectionProps) {
         {showAccreditations && (
           <div className="space-y-8">
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {certificates.map((c, i) => (
-                <motion.figure 
-                  key={i} 
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.05, duration: 0.3 }}
-                  whileHover={{ y: -5 }}
-                  className="group relative overflow-hidden rounded-2xl border border-neutral-200/70 bg-white/60 p-4 shadow-sm transition-all duration-300 dark:border-neutral-800/70 dark:bg-neutral-900/50"
-                >
-                  <ImageWithSkeleton
-                    src={c.src}
-                    alt={c.title}
-                    containerClassName="h-40 w-full rounded-xl mb-4"
-                    className="h-full w-full object-cover rounded-xl"
-                    loading="lazy"
-                  />
-                  <figcaption>
-                    <p className="text-sm font-bold text-neutral-900 dark:text-white line-clamp-1">{c.title}</p>
-                    <p className="mt-1 text-xs text-neutral-500 dark:text-neutral-400">{c.issuer} • {c.year}</p>
-                    <Button
-                      onClick={() => onOpenCertModal(c)}
-                      variant="outline"
-                      size="sm"
-                      className="mt-4 w-full rounded-xl hover:bg-shamrock-500 hover:text-white cursor-pointer"
+              <AnimatePresence mode="popLayout">
+                {displayedCertificates.map((c, i) => {
+                  const isFirstIsc2 = c.title === firstIsc2Title && isc2CertificatesCount > 1
+                  const hiddenIsc2Count = isc2CertificatesCount - 1
+                  return (
+                    <motion.figure
+                      key={c.title}
+                      layout
+                      initial={{ opacity: 0, y: 20, scale: 0.97, filter: 'blur(4px)' }}
+                      animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+                      exit={{ opacity: 0, y: 12, scale: 0.96, filter: 'blur(4px)' }}
+                      transition={{ delay: Math.min(i, 6) * 0.04, duration: 0.35, ease: MOTION_EASE }}
+                      whileHover={{ y: -5 }}
+                      className="group relative flex flex-col overflow-hidden rounded-2xl border border-neutral-200/70 bg-white/60 p-4 shadow-sm transition-shadow duration-300 dark:border-neutral-800/70 dark:bg-neutral-900/50"
                     >
-                      View Credential
-                    </Button>
-                  </figcaption>
-                </motion.figure>
-              ))}
+                      <ImageWithSkeleton
+                        src={c.src}
+                        alt={c.title}
+                        containerClassName="h-40 w-full rounded-xl mb-4"
+                        className="h-full w-full object-cover rounded-xl"
+                        loading="lazy"
+                      />
+                      <figcaption className="flex flex-1 flex-col">
+                        <p className="text-sm font-bold text-neutral-900 dark:text-white line-clamp-1">{c.title}</p>
+                        <p className="mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                          {c.issuer} • {c.year}
+                          {isFirstIsc2 && !showAllIsc2 && ` (+${hiddenIsc2Count} more)`}
+                        </p>
+                        <div className="mt-auto pt-4 flex flex-col gap-2">
+                          <Button
+                            onClick={() => onOpenCertModal(c)}
+                            variant="outline"
+                            size="sm"
+                            className="w-full rounded-xl hover:bg-shamrock-500 hover:text-white cursor-pointer"
+                          >
+                            View Credential
+                          </Button>
+                          {isFirstIsc2 && (
+                            <Button
+                              onClick={() => setShowAllIsc2((prev) => !prev)}
+                              variant="secondary"
+                              size="sm"
+                              className="w-full rounded-xl inline-flex items-center justify-center gap-1.5 text-xs font-semibold cursor-pointer"
+                            >
+                              <span>
+                                {showAllIsc2 ? 'See Less ISC2' : `See More (+${hiddenIsc2Count} ISC2)`}
+                              </span>
+                              {showAllIsc2 ? (
+                                <FaChevronUp className="h-3 w-3" />
+                              ) : (
+                                <FaChevronDown className="h-3 w-3" />
+                              )}
+                            </Button>
+                          )}
+                        </div>
+                      </figcaption>
+                    </motion.figure>
+                  )
+                })}
+              </AnimatePresence>
             </div>
 
             {/* Bottom Collapse Button */}
